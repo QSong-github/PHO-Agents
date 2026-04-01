@@ -10,3 +10,10 @@ Thumbs.db
 *.log
 ehr_models/logs/
 ehr_models/lightning_logs/
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.pyc
+*.pyo
