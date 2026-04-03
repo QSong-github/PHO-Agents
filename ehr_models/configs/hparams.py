@@ -16,7 +16,7 @@ hparams = [
 
     {
         "model": "RETAIN",
-        "dataset": "AD",
+        "dataset": "CKD",
         "task": "outcome",
         "main_metric": "auprc",
         "patience": 10,
@@ -31,7 +31,7 @@ hparams = [
 
     {
         "model": "RETAIN",
-        "dataset": "cancer",
+        "dataset": "ICI",
         "task": "outcome",
         "main_metric": "auprc",
         "patience": 10,

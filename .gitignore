@@ -18,3 +18,17 @@ __pycache__/
 *.pyc
 *.pyo
 .ipynb_checkpoints/
+
+# =========================
+# Dataset
+# =========================
+ehr_datasets/CKD/*
+!ehr_datasets/CKD/
+!ehr_datasets/CKD/*.ipynb
+ehr_datasets/ICI/*
+!ehr_datasets/ICI/
+!ehr_datasets/ICI/*.ipynb
+ehr_datasets/mimic-iv/*
+!ehr_datasets/mimic-iv/
+!ehr_datasets/mimic-iv/*.ipynb
+

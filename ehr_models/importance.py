@@ -58,7 +58,7 @@ def get_feature_importance(config, x_bg, x_shap):
 
     if config["dataset"] == 'mimic-iv':
         x_bg_kmeans = shap.kmeans(x_bg, k=32).data
-    elif config["dataset"] == 'cancer':
+    elif config["dataset"] == 'ICI':
         print(f"There is {config['dataset']} dataset.")
         print("x_bg shape:", x_bg.shape)
         print("x_bg:", x_bg[:5])
