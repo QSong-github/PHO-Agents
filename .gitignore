@@ -20,7 +20,7 @@ __pycache__/
 .ipynb_checkpoints/
 
 # =========================
-# Dataset
+# Data
 # =========================
 ehr_datasets/CKD/*
 !ehr_datasets/CKD/
@@ -31,12 +31,16 @@ ehr_datasets/ICI/*
 ehr_datasets/mimic-iv/*
 !ehr_datasets/mimic-iv/
 !ehr_datasets/mimic-iv/*.ipynb
+response/
+baseline_response/
 
 # =========================
 # Corpus
 # =========================
 corpus/*
 !corpus/guideline/
-corpus/guideline/*/*
 !corpus/pubmed/
-corpus/pubmed/*/*
+corpus/guideline/*
+corpus/pubmed/*
+!corpus/guideline/.gitkeep
+!corpus/pubmed/.gitkeep

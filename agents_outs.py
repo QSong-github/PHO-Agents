@@ -128,8 +128,8 @@ def main():
     
     input_dir = f"response/{config['ehr_dataset_name']}_{config['ehr_task']}_{config['mode']}_{'_'.join(config['ehr_model_names'])}_{config['llm_name']}_{'_'.join(config['corpus_name'])}"
     #input_dir = f"baseline_response/{config['ehr_dataset_name']}_{config['mode']}_{config['llm_name']}/{baseline_type}"
-    #input_dir = f"zero_agent_response/{config['ehr_dataset_name']}_{config['mode']}_{config['llm_name']}/{baseline_type}"
-
+    # ablation: only one agent
+    #input_dir = f"response/{config['ehr_dataset_name']}_one_agent/{config['ehr_dataset_name']}_{config['ehr_task']}_{config['mode']}_{'_'.join(config['ehr_model_names'])}_{config['llm_name']}_{'_'.join(config['corpus_name'])}"
 
     output_dir = f"{input_dir}/agent_logits_outs.pkl"
     source_pkl = f"ehr_models/logs/test/{config['ehr_dataset_name']}/{config['ehr_task']}/{'_'.join(config['ehr_model_names'])}/fold_1-seed_0/{config['mode']}_outs.pkl"

@@ -35,7 +35,7 @@ save_dir = f"./response/{config['ehr_dataset_name']}_{config['ehr_task']}_{confi
 os.makedirs(save_dir, exist_ok=True)
 
 for patient_index, patient_id in tqdm(enumerate(test_pids), total=len(test_pids), desc=f"Processing patients in {config['ehr_dataset_name']} dataset {config['ehr_task']} task {config['mode']} mode"):
-    # if patient_index > 9: # run 0-9 patient
+    # if patient_index > 2: # test: run 0-2 patient
     #     break
 
     print(f"index: {patient_index}, id: {patient_id}")

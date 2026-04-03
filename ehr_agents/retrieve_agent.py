@@ -12,9 +12,9 @@ from sentence_transformers import SentenceTransformer
 
 corpus_names = {
     "PubMed": ["pubmed"],
-    "MSD": ["guideline"],
-    "Protocol_AKI": ["protocol/AKI"],
-    "Protocol_irAE": ["protocol/irAE"]
+    "MSD": ["guideline/MSD"],
+    "Protocol_AKI": ["guideline/AKI"],
+    "Protocol_irAE": ["guideline/irAE"]
 }
 
 retriever_names = {

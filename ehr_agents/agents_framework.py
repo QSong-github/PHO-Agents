@@ -11,7 +11,7 @@ from tenacity import (
     wait_random_exponential,
 )
 
-from ehr_agents.framework import *
+from ehr_agents.agents_framework import *
 from ehr_agents.data_agent import ContextBuilder
 from ehr_agents.config import *
 from ehr_agents.prompt_template import load_prompt_template
