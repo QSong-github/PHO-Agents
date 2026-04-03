@@ -37,6 +37,8 @@ ehr_datasets/mimic-iv/*
 # =========================
 corpus/*
 !corpus/guideline/
-corpus/guideline/*/*
 !corpus/pubmed/
-corpus/pubmed/*/*
+corpus/guideline/*
+corpus/pubmed/*
+!corpus/guideline/.gitkeep
+!corpus/pubmed/.gitkeep
