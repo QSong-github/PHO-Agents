@@ -32,3 +32,11 @@ ehr_datasets/mimic-iv/*
 !ehr_datasets/mimic-iv/
 !ehr_datasets/mimic-iv/*.ipynb
 
+# =========================
+# Corpus
+# =========================
+corpus/*
+!corpus/guideline/
+corpus/guideline/*/*
+!corpus/pubmed/
+corpus/pubmed/*/*
