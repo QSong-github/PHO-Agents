@@ -1,4 +1,4 @@
-# PHO-Agents: A Large Language Model–Powered Multi-Agent System for **P**redicting **H**ealth **O**utcomes
+# PHO-Agents: A LLM–Powered Multi-Agent System for <span style="color:orange">P</span>redicting <span style="color:orange">H</span>ealth <span style="color:orange">O</span>utcome
 
 > **Integrating structured EHR modeling with collaborative LLM reasoning for clinical decision support.**
 
