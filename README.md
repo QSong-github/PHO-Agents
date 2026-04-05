@@ -10,9 +10,9 @@ Predicting health outcomes from electronic health records (EHRs) is challenging 
 
 ### How It Works
 
-1. **EHR-based Model** — Structured EHR sequences are encoded to produce attention-based representations and initial logits.
-2. **Data Agent** — Converts EHR model outputs into natural-language patient summaries.
-3. **Retrieval Agent** — Gathers relevant clinical guidelines via retrieval-augmented generation.
+1. **EHR-based Model** — Structured EHR sequences are encoded to produce feature weights and initial logits.
+2. **Data Agent** — Converts EHR model outputs and structured EHRs into natural-language patient summaries.
+3. **Retrieval Agent** — Gathers relevant clinical literature and guidelines via retrieval-augmented generation.
 4. **Research & Practical Doctor Agents** — Independently assess the patient from different clinical perspectives.
 5. **Leader Agent** — Synthesizes all agent analyses into a unified reasoning output.
 6. **Fusion** — Logit-level fusion of EHR model outputs and LLM agent outputs produces final predictions and explanation reports.
@@ -27,12 +27,12 @@ Predicting health outcomes from electronic health records (EHRs) is challenging 
 | Cohort | Task | Outcome Window | Source
 |---|---|---|---|
 | Acute Kidney Injury (AKI) | In-hospital mortality | During admission | [MIMIC-IV v3.1](https://physionet.org/content/mimiciv/3.1/)
-| Chronic Kidney Disease (CKD) | AKI onset | Within 2 years | UFHealth IDR
+| Chronic Kidney Disease (CKD) | AKI onset | Within 2 years | [UFHealth IDR](https://idr.ufhealth.org/about-us/)
 | Immune Checkpoint Inhibitors (ICI) therapy | Immune-related adverse events | Within 1 year | UFHealth IDR
 
 ### Key Results
 
-PHO-Agents outperformed its own EHR-based model and all single-agent and multi-agent LLM baselines across every cohort. Ablation studies confirmed that both multi-agent reasoning and logit-level fusion independently contribute to performance gains.
+PHO-Agents outperforms both EHR-only deep learning models and LLM-only (single-agent and multi-agent) approaches, achieving stronger discrimination and better precision-recall balance. Beyond accuracy, it generates transparent reasoning chains that explain predictions using medical literature and clinical guidelines, enhancing clinician trust. Crucially, only the EHR model requires training, keeping inference costs under $0.02 per patient and runtimes around 1 minute, making it practical for real-world clinical deployment.
 
 ---
 
@@ -40,20 +40,33 @@ PHO-Agents outperformed its own EHR-based model and all single-agent and multi-a
 
 ```
 PHO-Agents/
-├── environment.yml             # Conda environment specification
-├── ehr_datasets/               # Dataset preprocessing and processing notebooks
-│   ├── aki.preprocessing.ipynb
-│   ├── aki.processing.ipynb
-│   ├── ckd.preprocessing.ipynb
-│   ├── ckd.processing.ipynb
-│   ├── ici.preprocessing.ipynb
-│   └── ici.processing.ipynb
-├── ehr_models/                 # EHR-based sequential model
-│   ├── train_test.py           # Model training and evaluation
-│   └── importance.py           # Feature importance extraction
-├── collaboration.py            # Multi-agent collaboration pipeline
-├── agents_outs.py              # Collect and format agent outputs
-└── fusion.ipynb                # Logit-level fusion and final results
+├── assets/                         # Figures and static resources
+├── baselines/                      # Baseline model implementations
+├── corpus/                         # External medical knowledge corpus
+│   ├── guideline/                  # Clinical guidelines
+│   └── pubmed/                     # PubMed literature
+├── ehr_agents/                     # Multi-agent system modules
+│   ├── prompt_template/            # Prompt templates for each agent
+│   ├── agents_framework.py         # Agent orchestration and coordination
+│   ├── data_agent.py               # Data agent (EHR → patient summary)
+│   ├── retrieve_agent.py           # Retrieval agent (guideline/literature RAG)
+│   └── ...
+├── ehr_datasets/                   # Dataset preprocessing and processing
+│   ├── CKD/                        # Chronic kidney disease cohort
+│   ├── ICI/                        # Immune checkpoint inhibitor cohort
+│   ├── mimic-iv/                   # MIMIC-IV (AKI) cohort
+│   └── ...
+├── ehr_models/                     # EHR-based sequential model
+│   ├── configs/                    # Model configuration files
+│   ├── models/                     # Model architectures
+│   ├── pipelines/                  # Training and inference pipelines
+│   ├── train_test.py               # Model training and evaluation
+│   ├── importance.py               # Feature importance extraction
+│   └── ...
+├── agents_outs.py                  # Collect and format agent outputs
+├── collaboration.py                # Multi-agent collaboration pipeline
+├── environment.yml                 # Conda environment specification
+└── fusion.ipynb                    # Logit-level fusion and final results
 ```
 
 ---
