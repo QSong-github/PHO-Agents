@@ -10,7 +10,7 @@ Predicting health outcomes from electronic health records (EHRs) is challenging 
 
 ### How It Works
 
-1. **EHR Encoder** — Structured EHR sequences are encoded to produce attention-based representations and initial logits.
+1. **EHR-based Model** — Structured EHR sequences are encoded to produce attention-based representations and initial logits.
 2. **Data Agent** — Converts EHR model outputs into natural-language patient summaries.
 3. **Retrieval Agent** — Gathers relevant clinical guidelines via retrieval-augmented generation.
 4. **Research & Practical Doctor Agents** — Independently assess the patient from different clinical perspectives.
@@ -24,15 +24,15 @@ Predicting health outcomes from electronic health records (EHRs) is challenging 
 
 ## Evaluated Cohorts
 
-| Cohort | Task | Outcome Window |
-|---|---|---|
-| Acute Kidney Injury (AKI) | In-hospital mortality | During admission |
-| Chronic Kidney Disease (CKD) | AKI onset | Within 2 years |
-| Cancer / ICI | Immune-related adverse events | Within 1 year |
+| Cohort | Task | Outcome Window | Source
+|---|---|---|---|
+| Acute Kidney Injury (AKI) | In-hospital mortality | During admission | [MIMIC-IV v3.1](https://physionet.org/content/mimiciv/3.1/)
+| Chronic Kidney Disease (CKD) | AKI onset | Within 2 years | UFHealth IDR
+| Immune Checkpoint Inhibitors (ICI) therapy | Immune-related adverse events | Within 1 year | UFHealth IDR
 
 ### Key Results
 
-PHO-Agents outperformed all single-agent and multi-agent LLM baselines across every cohort. On the AKI mortality task, it achieved a **PR-AUC of 90.20 ± 2.07**, compared to 56.46 ± 2.98 for the best single-agent baseline. Ablation studies confirmed that both multi-agent reasoning and logit-level fusion independently contribute to performance gains.
+PHO-Agents outperformed its own EHR-based model and all single-agent and multi-agent LLM baselines across every cohort. Ablation studies confirmed that both multi-agent reasoning and logit-level fusion independently contribute to performance gains.
 
 ---
 
@@ -63,14 +63,14 @@ PHO-Agents/
 ### Prerequisites
 
 - [Conda](https://docs.conda.io/en/latest/) (Miniconda or Anaconda)
-- Python 3.8+
-- An LLM API key (e.g., OpenAI / compatible provider) configured in your environment
+- Python 3.9
+- An LLM API key configured in your environment
 
 ### 1. Set Up Environment
 
 ```bash
 conda env create -f environment.yml
-conda activate pho-agents   # replace with actual env name if different
+conda activate phoagents   
 ```
 
 ### 2. Data Processing
@@ -110,25 +110,10 @@ Open and run `fusion.ipynb` to perform logit-level fusion and generate final pre
 
 ## Citation
 
-If you find this work useful, please cite:
-
-```bibtex
-@article{phoagents2025,
-  title   = {PHO-Agents: A Multi-Agent LLM Framework for Health Outcome Prediction from Electronic Health Records},
-  author  = {[Authors]},
-  journal = {[Venue]},
-  year    = {2025}
-}
-```
+If you find this work useful, please cite this repo.
 
 ---
 
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
-
----
-
-## Acknowledgements
-
-We thank the clinical teams and data providers behind the AKI, CKD, and ICI cohorts used in this study.
