@@ -1,4 +1,4 @@
-# PHO-Agents: A Multi-Agent LLM Framework for Health Outcome Prediction
+# PHO-Agents: A Large Language Model–Powered Multi-Agent System for **P**redicting **H**ealth **O**utcomes
 
 > **Integrating structured EHR modeling with collaborative LLM reasoning for clinical decision support.**
 
